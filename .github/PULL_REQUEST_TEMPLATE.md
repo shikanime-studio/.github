@@ -8,9 +8,7 @@
 
 ## Verification
 
-- [ ] Tests pass locally
-- [ ] Lint, format and type checks are clean
-- [ ] The change was exercised on the path `What` describes
+<!-- Summary of the verifications run and their results, naming the important checks that were not performed. No command lists or test counts: keep detailed evidence in a separate comment or link to existing proof. -->
 
 ## References
 
