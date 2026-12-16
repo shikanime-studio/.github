@@ -16,8 +16,6 @@ Contains the public README, shared GitHub configuration, and organizational asse
 - Body with labels: `Design:`, `Related:`, `Closes #`
 - Keep Markdown lines wrapped at 80 columns and run `nix fmt` before shipping
 
-
-
 ## Protect `main`
 
 - Require 1 approving review
