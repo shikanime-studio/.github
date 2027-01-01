@@ -23,6 +23,9 @@ jobs:
     name: Checks
     if: ${{ needs['setup-checks-jobs'].outputs.continue == 'true' }}
     runs-on: ${{ matrix.runner }}
+    environment:
+      name: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     needs:
       - setup-checks-jobs
     strategy:
@@ -41,7 +44,7 @@ jobs:
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: ${{ inputs['cachix-name'] }}
-          extra-config: "extra-substituters = https://shikanime-studio.cachix.org\nextra-trusted-public-keys = shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0=\n"
+          extra-config: "extra-substituters = https://shikanime-labs.cachix.org https://shikanime-studio.cachix.org\nextra-trusted-public-keys = shikanime-labs.cachix.org-1:ZaVsINKHNJYGzOvNLqwQn3siqkGiFmHyZB5ywqUqpcU= shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0=\n"
           extra-platforms: ${{ matrix.system == 'x86_64-linux' && 'arm64' || matrix.system == 'aarch64-linux' && 'amd64' || '' }}
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: shikanime-labs/actions/checkout@v9
@@ -54,6 +57,9 @@ jobs:
     name: Packages
     if: ${{ needs['setup-packages-jobs'].outputs.continue == 'true' }}
     runs-on: ${{ matrix.runner }}
+    environment:
+      name: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     needs:
       - setup-packages-jobs
     permissions:
@@ -75,7 +81,7 @@ jobs:
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: ${{ inputs['cachix-name'] }}
-          extra-config: "extra-substituters = https://shikanime-studio.cachix.org\nextra-trusted-public-keys = shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0=\n"
+          extra-config: "extra-substituters = https://shikanime-labs.cachix.org https://shikanime-studio.cachix.org\nextra-trusted-public-keys = shikanime-labs.cachix.org-1:ZaVsINKHNJYGzOvNLqwQn3siqkGiFmHyZB5ywqUqpcU= shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0=\n"
           extra-platforms: ${{ matrix.system == 'x86_64-linux' && 'arm64' || matrix.system == 'aarch64-linux' && 'amd64' || '' }}
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: shikanime-labs/actions/checkout@v9
@@ -90,6 +96,9 @@ jobs:
   setup-checks-jobs:
     name: Setup Checks Jobs
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     outputs:
       continue: ${{ steps.setup-checks-jobs.outputs.continue }}
       matrix: ${{ steps.setup-checks-jobs.outputs.matrix }}
@@ -112,6 +121,9 @@ jobs:
   setup-packages-jobs:
     name: Setup Packages Jobs
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     needs:
       - checks
     outputs:
