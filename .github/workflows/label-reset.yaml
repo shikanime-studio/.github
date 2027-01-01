@@ -26,13 +26,13 @@ jobs:
     steps:
       - id: createGithubAppToken
         continue-on-error: true
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-administration: read
           permission-issues: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run label reset
         run: bash scripts/reset-labels.sh "$MODE"
         env:
